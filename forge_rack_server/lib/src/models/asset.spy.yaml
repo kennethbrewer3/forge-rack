@@ -1,0 +1,14 @@
+class: Asset
+table: asset
+fields:
+  name: String
+  description: String?
+  categoryId: int?
+  primaryFileId: int?
+  previewStatus: String
+  archiveStatus: String
+  totalSizeBytes: int
+  viewCount: int
+  lastAccessedAt: DateTime?
+  createdAt: DateTime
+  updatedAt: DateTime

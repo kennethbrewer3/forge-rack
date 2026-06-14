@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Client: Flutter (Chrome)",
+      "cwd": "${workspaceFolder}/forge_rack_flutter",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "Server: Local Dart",
+      "cwd": "${workspaceFolder}/forge_rack_server",
+      "request": "launch",
+      "type": "dart",
+      "preLaunchTask": "Docker: Start infrastructure",
+      "program": "bin/main.dart",
+      "env": {
+        "SERVERPOD_PASSWORD_database": "Nf4WIdsgnqv9T-4kBXT2uxsNl0fnmn6Q"
+      },
+      "args": [
+        "--apply-migrations"
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Dev: Full stack (local server + Flutter)",
+      "configurations": [
+        "Server: Local Dart",
+        "Client: Flutter (Chrome)"
+      ],
+      "stopAll": true,
+      "presentation": {
+        "order": 1
+      }
+    }
+  ]
+}

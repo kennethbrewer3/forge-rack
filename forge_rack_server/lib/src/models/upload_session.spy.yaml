@@ -1,0 +1,11 @@
+class: UploadSession
+table: upload_session
+fields:
+  assetId: int
+  fileName: String
+  totalSizeBytes: int
+  uploadedBytes: int
+  tempPath: String
+  status: String
+  createdAt: DateTime
+  completedAt: DateTime?

@@ -1,0 +1,15 @@
+class: AssetPreview
+table: asset_preview
+fields:
+  assetId: int
+  previewFileId: int?
+  smallThumbnailFileId: int?
+  mediumThumbnailFileId: int?
+  largeThumbnailFileId: int?
+  triangleCount: int?
+  vertexCount: int?
+  dimensionsX: double?
+  dimensionsY: double?
+  dimensionsZ: double?
+  generatedAt: DateTime?
+  errorMessage: String?

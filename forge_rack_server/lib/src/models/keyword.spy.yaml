@@ -1,0 +1,5 @@
+class: Keyword
+table: keyword
+fields:
+  value: String
+  createdAt: DateTime

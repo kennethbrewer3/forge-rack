@@ -1,0 +1,7 @@
+class: DashboardStats
+fields:
+  totalAssets: int
+  totalStorageBytes: int
+  archivedCount: int
+  recentlyAdded: List<AssetSummary>
+  recentlyViewed: List<AssetSummary>

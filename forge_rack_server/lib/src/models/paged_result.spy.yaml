@@ -1,0 +1,7 @@
+class: PagedResult
+fields:
+  items: List<AssetSummary>
+  page: int
+  pageSize: int
+  totalCount: int
+  totalPages: int

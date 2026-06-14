@@ -1,0 +1,5 @@
+class: CategoryTreeNode
+fields:
+  category: Category
+  children: List<CategoryTreeNode>
+  assetCount: int

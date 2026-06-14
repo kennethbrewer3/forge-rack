@@ -1,0 +1,13 @@
+class: AssetFile
+table: asset_file
+fields:
+  assetId: int
+  fileName: String
+  originalFileName: String
+  relativePath: String
+  fileExtension: String
+  mimeType: String?
+  fileSizeBytes: int
+  checksumSha256: String?
+  fileRole: String
+  createdAt: DateTime

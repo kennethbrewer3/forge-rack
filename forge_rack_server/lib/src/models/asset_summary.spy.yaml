@@ -1,0 +1,16 @@
+class: AssetSummary
+fields:
+  id: int
+  name: String
+  description: String?
+  categoryId: int?
+  categoryName: String?
+  previewStatus: String
+  archiveStatus: String
+  totalSizeBytes: int
+  viewCount: int
+  primaryFileExtension: String?
+  thumbnailUrl: String?
+  keywords: List<String>
+  createdAt: DateTime
+  updatedAt: DateTime

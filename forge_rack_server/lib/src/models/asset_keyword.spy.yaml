@@ -1,0 +1,5 @@
+class: AssetKeyword
+table: asset_keyword
+fields:
+  assetId: int
+  keywordId: int

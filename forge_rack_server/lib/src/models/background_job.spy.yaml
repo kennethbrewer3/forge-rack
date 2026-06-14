@@ -1,0 +1,13 @@
+class: BackgroundJob
+table: background_job
+fields:
+  jobType: String
+  assetId: int?
+  status: String
+  priority: int
+  attempts: int
+  maxAttempts: int
+  errorMessage: String?
+  createdAt: DateTime
+  startedAt: DateTime?
+  completedAt: DateTime?

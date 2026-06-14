@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.8.0'
+
+workspace:
+  - forge_rack_client
+  - forge_rack_server
+  - forge_rack_flutter
+

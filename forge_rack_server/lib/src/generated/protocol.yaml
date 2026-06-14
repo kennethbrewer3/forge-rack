@@ -1,0 +1,38 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+asset:
+  - createAsset:
+  - updateAsset:
+  - getAsset:
+  - listAssets:
+  - searchAssets:
+  - deleteAsset:
+category:
+  - listCategories:
+  - getCategoryTree:
+  - createCategory:
+  - renameCategory:
+  - moveCategory:
+  - deleteCategory:
+compression:
+  - compressAsset:
+  - restoreAsset:
+dashboard:
+  - getStats:
+file:
+  - startUpload:
+  - uploadChunk:
+  - completeUpload:
+  - setPrimaryFile:
+  - listFiles:
+greeting:
+  - hello:

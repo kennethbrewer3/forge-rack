@@ -1,0 +1,114 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Docker: Start infrastructure",
+      "detail": "Postgres + Redis only (for local Dart server on 8080–8082)",
+      "type": "shell",
+      "command": "docker compose up -d postgres redis",
+      "options": {
+        "cwd": "${workspaceFolder}/forge_rack_server"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Start full stack",
+      "detail": "Postgres, Redis, and Serverpod server in Docker",
+      "type": "shell",
+      "command": "docker compose up -d postgres redis server",
+      "options": {
+        "cwd": "${workspaceFolder}/forge_rack_server"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: Stop",
+      "type": "shell",
+      "command": "docker compose stop",
+      "options": {
+        "cwd": "${workspaceFolder}/forge_rack_server"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Server: Run (local Dart)",
+      "detail": "Serverpod on http://localhost:8082 (starts DB via pre-task when used from launch)",
+      "type": "shell",
+      "command": "dart bin/main.dart --apply-migrations",
+      "options": {
+        "cwd": "${workspaceFolder}/forge_rack_server",
+        "env": {
+          "SERVERPOD_PASSWORD_database": "Nf4WIdsgnqv9T-4kBXT2uxsNl0fnmn6Q"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "forge-rack-server",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Webserver listening"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "forge-rack"
+      }
+    },
+    {
+      "label": "Client: Run Flutter (Chrome)",
+      "detail": "Flutter web app (connects to http://localhost:8080)",
+      "type": "shell",
+      "command": "flutter run -d chrome",
+      "options": {
+        "cwd": "${workspaceFolder}/forge_rack_flutter"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "forge-rack-flutter",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Debug service listening on|A Dart VM Service on Chrome is available at"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "forge-rack"
+      }
+    },
+    {
+      "label": "Dev: Start full stack (local server)",
+      "detail": "Docker DB → local Dart server → Flutter Chrome",
+      "dependsOn": [
+        "Docker: Start infrastructure",
+        "Server: Run (local Dart)",
+        "Client: Run Flutter (Chrome)"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Dev: Start client (Docker server)",
+      "detail": "Docker DB + server, then Flutter Chrome",
+      "dependsOn": [
+        "Docker: Start full stack",
+        "Client: Run Flutter (Chrome)"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}
